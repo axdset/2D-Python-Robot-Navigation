@@ -25,3 +25,24 @@ python main.py
 | + / - | Faster / slower |
 | F | Show the real map (cheat view) |
 | X | Wipe the brain (start learning from scratch) |
+
+
+# Robot School Bus (`robot-bus/`)
+
+A second simulation: a robot school bus drives itself from home to school, picks up students at three stops, and tries to beat the bell. It knows **where** the stops and school are, but not **how the roads connect**, so it explores and re-plans with A* as it sees more.
+
+## What makes it realistic
+- **Real units:** metres, seconds and mph, with real acceleration and braking. The bus slows for turns and never drives faster than it can stop within the road it can see.
+- **Traffic:** cars and trucks drive in the right-hand lane and keep a safe gap using the Intelligent Driver Model, a car-following model used in traffic research.
+- **Rules of the road:** speed limits, a school zone, green/yellow/red lights, stop signs, yielding on left turns, and stopping for the bus's stop arm.
+- **People** look before they cross, then walk at walking speed.
+- **Rain** on some trips means less grip, slower driving and shorter sight.
+- **Learning:** the bus learns how long lights, stop signs and crosswalks usually hold it up, and plans around that.
+
+It is still a simplified model: the map is made up of approximate roads, and the bus's sensors never make mistakes.
+
+## Run it
+```
+python robot-bus/main.py
+```
+Same keys as above, except T trains on 50 trips. If the window is blank on a Mac, the built-in Python is too old; use Python 3.13 from python.org.
